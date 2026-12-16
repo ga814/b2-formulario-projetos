@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>B2 Energia Solar | Entrada de Projetos</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .solar-gradient {
+      background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+    }
+    .solar-border:focus-within {
+      border-color: #f59e0b;
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased selection:bg-amber-500 selection:text-white">
+
+  <!-- TOP HEADER -->
+  <header class="bg-slate-900 text-white sticky top-0 z-40 shadow-md border-b border-slate-800">
+    <div class="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl solar-gradient flex items-center justify-center shadow-lg shadow-amber-500/30">
+          <i class="fa-solid fa-bolt text-slate-900 text-xl font-bold"></i>
+        </div>
+        <div>
+          <h1 class="font-extrabold text-base tracking-tight leading-none text-white flex items-center gap-1.5">
+            B2 <span class="text-amber-400">ENERGIA SOLAR</span>
+          </h1>
+          <p class="text-[11px] text-slate-400 font-medium">Entrada de Projetos & Memorial</p>
+        </div>
+      </div>
+
+      <button id="btnOpenConfig" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 px-3 py-1.5 rounded-lg border border-slate-700 flex items-center gap-1.5 transition">
+        <i class="fa-solid fa-wand-magic-sparkles text-amber-400"></i>
+        <span id="geminiStatusText">IA Gemini</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="max-w-2xl mx-auto w-full px-4 py-6 flex-1">
+
+    <!-- WELCOME CARD -->
+    <div class="bg-gradient-to-r from-amber-500 to-amber-600 rounded-2xl p-4 text-white shadow-lg shadow-amber-500/10 mb-6 flex items-center justify-between">
+      <div>
+        <span class="bg-black/20 text-white text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full inline-block mb-1">
+          Ágil & Automático
+        </span>
+        <h2 class="font-bold text-lg leading-tight">Novo Formulário do Vendedor</h2>
+        <p class="text-xs text-amber-100 mt-0.5">Preencha o básico e anexe o print. A IA extrai o resto!</p>
+      </div>
+      <div class="text-3xl opacity-80 pl-2">⚡</div>
+    </div>
+
+    <!-- FORM START -->
+    <form id="projectForm" class="space-y-6">
+
+      <!-- TIPO DE SOLICITAÇÃO -->
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
+        <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2.5">
+          Tipo de Solicitação *
+        </label>
+        <div class="grid grid-cols-3 gap-2">
+          <label class="relative cursor-pointer">
+            <input type="radio" name="tipoSolicitacao" value="solar" checked class="peer sr-only">
+            <div class="border-2 border-slate-200 peer-checked:border-amber-500 peer-checked:bg-amber-50/70 rounded-xl p-3 text-center transition">
+              <i class="fa-solid fa-solar-panel text-lg text-slate-400 peer-checked:text-amber-500 mb-1 block"></i>
+              <span class="text-xs font-bold text-slate-700 peer-checked:text-amber-900 block leading-tight">Solar</span>
+            </div>
+          </label>
+
+          <label class="relative cursor-pointer">
+            <input type="radio" name="tipoSolicitacao" value="aumento" class="peer sr-only">
+            <div class="border-2 border-slate-200 peer-checked:border-amber-500 peer-checked:bg-amber-50/70 rounded-xl p-3 text-center transition">
+              <i class="fa-solid fa-arrow-trend-up text-lg text-slate-400 peer-checked:text-amber-500 mb-1 block"></i>
+              <span class="text-xs font-bold text-slate-700 peer-checked:text-amber-900 block leading-tight">Aumento</span>
+            </div>
+          </label>
+
+          <label class="relative cursor-pointer">
+            <input type="radio" name="tipoSolicitacao" value="padrao" class="peer sr-only">
+            <div class="border-2 border-slate-200 peer-checked:border-amber-500 peer-checked:bg-amber-50/70 rounded-xl p-3 text-center transition">
+              <i class="fa-solid fa-plug text-lg text-slate-400 peer-checked:text-amber-500 mb-1 block"></i>
+              <span class="text-xs font-bold text-slate-700 peer-checked:text-amber-900 block leading-tight">Padrão</span>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <!-- SEÇÃO 1: DADOS DO CLIENTE & UC -->
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
+        <div class="flex items-center gap-2 pb-2 border-b border-slate-100">
+          <div class="w-7 h-7 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center text-sm font-bold">1</div>
+          <h3 class="font-bold text-sm text-slate-800">Dados do Cliente & Instalação</h3>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Nome Completo do Cliente *</label>
+          <input type="text" id="nomeCliente" required placeholder="Ex: JOÃO DA SILVA" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-medium uppercase focus:bg-white focus:outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 transition">
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">CPF ou CNPJ *</label>
+            <input type="text" id="cpfCnpj" required placeholder="000.000.000-00" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 transition">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">WhatsApp / Telefone</label>
+            <input type="tel" id="telefone" placeholder="(27) 99999-9999" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 transition">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Número da Instalação (UC) *</label>
+            <input type="text" id="uc" required placeholder="Ex: 0000684548" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-mono font-bold text-amber-700 focus:bg-white focus:outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 transition">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Município / UF *</label>
+            <input type="text" id="municipio" required placeholder="Ex: Serra/ES" value="Serra/ES" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 transition">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Endereço Completo e CEP *</label>
+          <input type="text" id="endereco" required placeholder="Rua, Número, Bairro, CEP" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 transition">
+        </div>
+
+        <!-- TIPO DE LIGAÇÃO E DISJUNTOR -->
+        <div class="pt-2">
+          <label class="block text-xs font-semibold text-slate-700 mb-2">Tipo de Ligação *</label>
+          <div class="grid grid-cols-3 gap-2">
+            <label class="relative cursor-pointer">
+              <input type="radio" name="tipoLigacao" value="Monofásico" class="peer sr-only">
+              <div class="border border-slate-300 peer-checked:border-amber-500 peer-checked:bg-amber-500 peer-checked:text-white rounded-xl py-2 px-3 text-center transition font-semibold text-xs text-slate-700">
+                Monofásico
+              </div>
+            </label>
+            <label class="relative cursor-pointer">
+              <input type="radio" name="tipoLigacao" value="Bifásico" checked class="peer sr-only">
+              <div class="border border-slate-300 peer-checked:border-amber-500 peer-checked:bg-amber-500 peer-checked:text-white rounded-xl py-2 px-3 text-center transition font-semibold text-xs text-slate-700">
+                Bifásico
+              </div>
+            </label>
+            <label class="relative cursor-pointer">
+              <input type="radio" name="tipoLigacao" value="Trifásico" class="peer sr-only">
+              <div class="border border-slate-300 peer-checked:border-amber-500 peer-checked:bg-amber-500 peer-checked:text-white rounded-xl py-2 px-3 text-center transition font-semibold text-xs text-slate-700">
+                Trifásico
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 pt-1">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Disjuntor da UC (A)</label>
+            <select id="disjuntor" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:outline-none focus:border-amber-500">
+              <option value="63A">63 A</option>
+              <option value="80A">80 A</option>
+              <option value="100A">100 A</option>
+              <option value="50A">50 A</option>
+              <option value="40A">40 A</option>
+              <option value="150A">150 A</option>
+              <option value="200A">200 A</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Vendedor Responsável</label>
+            <input type="text" id="vendedor" placeholder="Seu nome" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:bg-white focus:outline-none focus:border-amber-500">
+          </div>
+        </div>
+      </div>
+
+      <!-- SEÇÃO 2: EQUIPAMENTOS VIA IA (GEMINI) -->
+      <div id="secaoSolar" class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
+        <div class="flex items-center justify-between pb-2 border-b border-slate-100">
+          <div class="flex items-center gap-2">
+            <div class="w-7 h-7 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center text-sm font-bold">2</div>
+            <div>
+              <h3 class="font-bold text-sm text-slate-800">Equipamentos Fotovoltaicos</h3>
+              <p class="text-[11px] text-slate-400">Anexe o print do distribuidor ou proposta comercial</p>
+            </div>
+          </div>
+          <span class="text-[10px] font-bold bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full flex items-center gap-1">
+            <i class="fa-solid fa-sparkles text-amber-600"></i> Leitura por IA
+          </span>
+        </div>
+
+        <!-- UPLOAD DROPZONE -->
+        <div id="dropzone" class="border-2 border-dashed border-amber-300 bg-amber-50/40 hover:bg-amber-50/80 rounded-2xl p-5 text-center cursor-pointer transition relative">
+          <input type="file" id="inputPrintEquipamentos" accept="image/*" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
+          
+          <div id="dropzoneEmpty" class="space-y-2">
+            <div class="w-12 h-12 mx-auto rounded-full bg-amber-100 text-amber-600 flex items-center justify-center text-xl shadow-inner">
+              <i class="fa-solid fa-camera"></i>
+            </div>
+            <div>
+              <p class="text-sm font-bold text-slate-800">Toque para tirar foto ou anexar print</p>
+              <p class="text-xs text-slate-500 mt-0.5">Prints da Aldo, Sices, Fortlev, Edeltec, etc.</p>
+            </div>
+            <button type="button" class="mt-2 text-xs font-semibold bg-white border border-slate-300 shadow-sm px-3.5 py-1.5 rounded-lg text-slate-700 pointer-events-none">
+              <i class="fa-solid fa-upload mr-1 text-slate-400"></i> Selecionar Imagem
+            </button>
+          </div>
+
+          <!-- PREVIEW E LOADING -->
+          <div id="dropzoneLoading" class="hidden py-4">
+            <div class="inline-block animate-spin w-8 h-8 border-4 border-amber-500 border-t-transparent rounded-full mb-2"></div>
+            <p class="text-sm font-bold text-amber-900">Gemini IA analisando os equipamentos...</p>
+            <p class="text-xs text-amber-700 mt-1">Extraindo módulos, inversores e potência (2 seg)...</p>
+          </div>
+
+          <div id="dropzonePreview" class="hidden">
+            <img id="previewImg" class="max-h-48 mx-auto rounded-xl object-contain border border-slate-200 shadow-sm mb-2" alt="Print">
+            <p id="previewFileName" class="text-xs font-bold text-slate-600"></p>
+            <button type="button" id="btnTrocarPrint" class="text-[11px] text-amber-600 font-bold underline mt-1">Trocar print</button>
+          </div>
+        </div>
+
+        <!-- RESULTADO DA LEITURA AUTOMÁTICA -->
+        <div id="cardResultadosIA" class="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
+              <i class="fa-solid fa-circle-check text-emerald-500"></i> Equipamentos Identificados
+            </span>
+            <button type="button" id="btnToggleManual" class="text-xs text-amber-600 font-bold hover:underline">
+              Editar manualmente
+            </button>
+          </div>
+
+          <!-- CARDS DE RESUMO VISUAL -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-center">
+            <div class="bg-white p-2.5 rounded-xl border border-slate-200">
+              <p class="text-[10px] text-slate-400 font-bold uppercase">Potência Total</p>
+              <p id="dispPotenciaTotal" class="text-lg font-black text-amber-600">—</p>
+            </div>
+            <div class="bg-white p-2.5 rounded-xl border border-slate-200">
+              <p class="text-[10px] text-slate-400 font-bold uppercase">Módulos</p>
+              <p id="dispQtdModulos" class="text-sm font-bold text-slate-700">—</p>
+            </div>
+            <div class="bg-white p-2.5 rounded-xl border border-slate-200">
+              <p class="text-[10px] text-slate-400 font-bold uppercase">Inversor</p>
+              <p id="dispInversor" class="text-sm font-bold text-slate-700">—</p>
+            </div>
+          </div>
+
+          <!-- CAMPOS TÉCNICOS DETALHADOS (EDITÁVEIS) -->
+          <div id="camposTecnicosDetalhes" class="pt-2 border-t border-slate-200 space-y-3 text-xs">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <div>
+                <label class="block font-semibold text-slate-600 mb-0.5">Fab. Módulos</label>
+                <input type="text" id="fabModulos" placeholder="Ex: Canadian" class="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-xs">
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-600 mb-0.5">Qtd Módulos</label>
+                <input type="number" id="qtdModulos" placeholder="10" class="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-xs font-bold text-center">
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-600 mb-0.5">Potência Módulo (W)</label>
+                <input type="number" id="potModuloWp" placeholder="550" class="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-xs font-bold text-center">
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-600 mb-0.5">Modelo Módulo</label>
+                <input type="text" id="modModulos" placeholder="Opcional" class="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-xs">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <div>
+                <label class="block font-semibold text-slate-600 mb-0.5">Fab. Inversor</label>
+                <input type="text" id="fabInversor" placeholder="Ex: Deye" class="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-xs">
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-600 mb-0.5">Qtd Inversor</label>
+                <input type="number" id="qtdInversor" value="1" class="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-xs font-bold text-center">
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-600 mb-0.5">Potência Inversor (kW)</label>
+                <input type="number" step="0.1" id="potInversorKw" placeholder="5.0" class="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-xs font-bold text-center">
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-600 mb-0.5">Potência Gerador (kWp)</label>
+                <input type="number" step="0.01" id="potenciaTotalKwp" placeholder="5.50" class="w-full px-2.5 py-1.5 bg-white border border-amber-300 text-amber-900 rounded-lg text-xs font-bold text-center">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block font-semibold text-slate-600 mb-0.5">Tipo de Cobertura / Telhado</label>
+                <select id="tipoCobertura" class="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-xs">
+                  <option value="Cerâmica">Cerâmica</option>
+                  <option value="Fibrocimento">Fibrocimento</option>
+                  <option value="Metálico">Metálico</option>
+                  <option value="Solo">Solo</option>
+                  <option value="Laje">Laje</option>
+                </select>
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-600 mb-0.5">Observações dos Equipamentos</label>
+                <input type="text" id="obsEquipamentos" placeholder="Ex: Microinversor / 2 Strings" class="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-xs">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SEÇÃO 3: DOCUMENTOS (OPCIONAIS OU RECOMENDADOS) -->
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
+        <div class="flex items-center gap-2 pb-2 border-b border-slate-100">
+          <div class="w-7 h-7 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center text-sm font-bold">3</div>
+          <div>
+            <h3 class="font-bold text-sm text-slate-800">Documentos para Protocolo</h3>
+            <p class="text-[11px] text-slate-400">Anexe se já tiver em mãos (opcional no envio)</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <!-- CONTA -->
+          <div class="border border-slate-200 rounded-xl p-3 text-center bg-slate-50/50 hover:bg-slate-50">
+            <i class="fa-solid fa-file-invoice text-amber-500 text-lg mb-1 block"></i>
+            <span class="text-xs font-bold text-slate-700 block">Conta de Luz</span>
+            <input type="file" id="fileConta" accept="image/*,application/pdf" class="hidden">
+            <button type="button" onclick="document.getElementById('fileConta').click()" class="mt-2 text-[11px] bg-white border border-slate-300 px-2.5 py-1 rounded-md text-slate-600 hover:border-amber-500 block w-full truncate">
+              <span id="nameConta">Anexar</span>
+            </button>
+          </div>
+
+          <!-- DOC PESSOAL -->
+          <div class="border border-slate-200 rounded-xl p-3 text-center bg-slate-50/50 hover:bg-slate-50">
+            <i class="fa-solid fa-id-card text-blue-500 text-lg mb-1 block"></i>
+            <span class="text-xs font-bold text-slate-700 block">RG ou CNH</span>
+            <input type="file" id="fileDoc" accept="image/*,application/pdf" class="hidden">
+            <button type="button" onclick="document.getElementById('fileDoc').click()" class="mt-2 text-[11px] bg-white border border-slate-300 px-2.5 py-1 rounded-md text-slate-600 hover:border-amber-500 block w-full truncate">
+              <span id="nameDoc">Anexar</span>
+            </button>
+          </div>
+
+          <!-- PROCURAÇÃO -->
+          <div class="border border-slate-200 rounded-xl p-3 text-center bg-slate-50/50 hover:bg-slate-50">
+            <i class="fa-solid fa-file-signature text-emerald-500 text-lg mb-1 block"></i>
+            <span class="text-xs font-bold text-slate-700 block">Procuração</span>
+            <input type="file" id="fileProc" accept="image/*,application/pdf" class="hidden">
+            <button type="button" onclick="document.getElementById('fileProc').click()" class="mt-2 text-[11px] bg-white border border-slate-300 px-2.5 py-1 rounded-md text-slate-600 hover:border-amber-500 block w-full truncate">
+              <span id="nameProc">Anexar</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOTÃO DE ENVIO -->
+      <div class="pt-2">
+        <button type="submit" id="btnSubmit" class="w-full solar-gradient hover:opacity-95 text-white font-extrabold text-base py-4 px-6 rounded-2xl shadow-lg shadow-amber-500/25 flex items-center justify-center gap-2 active:scale-[0.99] transition">
+          <i class="fa-solid fa-paper-plane"></i>
+          <span>ENVIAR PROJETO PARA ENGENHARIA</span>
+        </button>
+        <p class="text-[11px] text-center text-slate-400 mt-2">
+          Cria o cartão automaticamente no Trello da B2 Solar e notifica a equipe.
+        </p>
+      </div>
+
+    </form>
+  </main>
+
+  <!-- MODAL DE CONFIGURAÇÃO GEMINI -->
+  <div id="modalConfig" class="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 animate-in fade-in duration-200">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center">
+            <i class="fa-solid fa-wand-magic-sparkles text-sm"></i>
+          </div>
+          <h4 class="font-bold text-slate-800 text-sm">Configurar Gemini IA</h4>
+        </div>
+        <button id="btnCloseConfig" class="text-slate-400 hover:text-slate-600 text-lg">&times;</button>
+      </div>
+
+      <div class="py-4 space-y-3">
+        <p class="text-xs text-slate-600">
+          Para que o sistema leia os prints dos equipamentos automaticamente com custo zero, insira sua <b>Gemini API Key</b>:
+        </p>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Chave de API do Gemini</label>
+          <input type="password" id="inputGeminiKey" placeholder="AIzaSy..." class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs font-mono focus:border-amber-500 focus:outline-none">
+        </div>
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-[11px] text-amber-800 space-y-1">
+          <p class="font-bold">Como obter gratuitamente em 30 segundos:</p>
+          <ol class="list-decimal pl-4 space-y-0.5">
+            <li>Acesse <a href="https://aistudio.google.com/app/apikey" target="_blank" class="underline font-bold text-amber-900">aistudio.google.com/app/apikey</a></li>
+            <li>Faça login com sua conta Google</li>
+            <li>Clique em <b>"Create API key"</b> e cole aqui.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
+        <button id="btnSalvarKey" class="bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs py-2 px-4 rounded-xl transition">
+          Salvar Chave
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE SUCESSO -->
+  <div id="modalSucesso" class="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl space-y-4">
+      <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl mx-auto shadow-inner">
+        <i class="fa-solid fa-check"></i>
+      </div>
+      <div>
+        <h4 class="font-black text-xl text-slate-800">Projeto Enviado!</h4>
+        <p class="text-xs text-slate-500 mt-1" id="sucessoMsg">Cartão criado com sucesso na lista de Novos Projetos da B2 Solar.</p>
+      </div>
+      <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200 text-xs">
+        <p class="font-bold text-slate-700" id="sucessoCliente">—</p>
+        <a id="sucessoLinkTrello" href="#" target="_blank" class="text-amber-600 font-bold underline mt-1 inline-block">
+          Ver cartão no Trello ➔
+        </a>
+      </div>
+      <button onclick="window.location.reload()" class="w-full bg-slate-900 text-white font-bold text-xs py-3 rounded-xl hover:bg-slate-800 transition">
+        Cadastrar Outro Projeto
+      </button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
